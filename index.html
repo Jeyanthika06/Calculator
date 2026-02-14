@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+    		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title> Calculator </title>
+		<style>
+			body{
+				background-color:black;
+			}
+			#demo{
+				width:350px;
+				height:500px;
+				padding:9px;
+				margin:auto;
+				background-color:black;
+				border:1px solid gray;
+				color:darkorange;
+				font-size:30px;
+			}
+			#box{
+				width:280px;
+				height:100px;
+				background-color:black;
+				padding:5px;
+			}
+			#but2{
+				width:70px;
+				height:60px;
+				border:2px solid gray;
+				background-color:darkorange;
+				border-radius:9px;
+				
+				color:white;
+				padding:3px;
+				margin:5px;
+				font-family:arial;
+				font-size:25px;
+			}
+			#but{
+				width:70px;
+				height:60px;
+				border:2px solid gray;
+				background-color:gray;
+				border-radius:9px;
+				color:white;
+				padding:3px;
+				margin:5px;
+				font-family:arial;
+				font-size:25px;
+			}
+			#but1{
+				width:70px;
+				height:60px;
+				border:2px solid gray;
+				background: linear-gradient(to right, darkorange,yellow);
+				border-radius:9px;
+				color:color;
+				padding:3px;
+				margin:5px;
+				font-family:arial;
+				font-size:25px;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="demo">
+			<div id="box"></div>
+			<hr>
+			<button id="but" onclick="clear_all()">AC</button>
+			<button id="but" onclick="delete_one()">del</button>
+			<button id="but" onclick="append_value('%')">%</button>
+			<button id="but1" onclick="append_value('/')">/</button>
+
+			<button id="but2" onclick="append_value('7')">7</button>
+			<button id="but2" onclick="append_value('8')">8</button>
+			<button id="but2" onclick="append_value('9')">9</button>
+			<button id="but1" onclick="append_value('*')">*</button>
+
+			<button id="but2" onclick="append_value('4')">4</button>			
+			<button id="but2" onclick="append_value('5')">5</button>
+			<button id="but2" onclick="append_value('6')">6</button>
+			<button id="but1" onclick="append_value('-')">-</button>
+
+			<button id="but2" onclick="append_value('1')">1</button>
+			<button id="but2" onclick="append_value('2')">2</button>
+			<button id="but2" onclick="append_value('3')">3</button>
+			<button id="but1" onclick="append_value('+')">+</button>
+
+			<button id="but2" onclick="append_value('0')">0</button>
+			<button id="but2" onclick="append_value('.')">.</button>
+			<button id="but2" onclick="calculate()">=</button>
+			<button id="but1" onclick="clear_all()">clr</button>
+			
+		<script>
+			result=document.getElementById("box");
+			function append_value(value){
+				result.innerHTML+=value;
+			}
+			function clear_all(){
+				result.innerHTML="";
+			}
+			function delete_one(){
+				let str=result.innerHTML;
+				result.innerHTML=str.slice(0,-1);
+			}
+			function calculate(){
+				let display=eval(result.innerHTML);
+				result.innerHTML=display;
+			}
+							
+		</script>
+	</body>
+</html>
